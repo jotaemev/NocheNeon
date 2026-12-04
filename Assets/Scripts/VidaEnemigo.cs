@@ -10,7 +10,11 @@ public class VidaEnemigo : MonoBehaviour
         {
             Destroy(other.gameObject);
             vida -= 10;
-            if (vida <= 0) Destroy(gameObject);
+            if (vida <= 0)
+            {
+                GameController.instance.SumarPuntos(100);
+                Destroy(gameObject);
+            }
         }
     }
-}
+}

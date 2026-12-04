@@ -1,10 +1,12 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class GameController : MonoBehaviour
 {
     public static GameController instance;
     public bool juegoTerminado;
+    public static int puntos;   // se mantiene entre Nivel1 y Nivel2
 
     public GameObject panelGameOver;
     public GameObject panelVictoria;
@@ -12,22 +14,51 @@ public class GameController : MonoBehaviour
     bool pausado;
     public GameObject panelOpciones;
 
+    [Header("HUD (arriba a la derecha)")]
+    public TMP_Text hudPuntos;
+    public TMP_Text hudRecord;
+
+    [Header("Paneles de fin (opcionales)")]
+    public TMP_Text gameOverPuntos;
+    public TMP_Text gameOverRecord;
+    public TMP_Text victoriaPuntos;
+    public TMP_Text victoriaRecord;
+    public GameObject textoNuevoRecord;   // "¡Nuevo récord!" del panel de Victoria
+
     void Awake()
     {
         instance = this;
-        Time.timeScale = 1f;   // por si se llega aquí desde una pausa o un fin de juego
+        Time.timeScale = 1f;
     }
 
-    public void Jugar()          { Time.timeScale = 1f; SceneManager.LoadScene("Nivel1"); }
-    public void Reiniciar()      { Time.timeScale = 1f; SceneManager.LoadScene(SceneManager.GetActiveScene().name); }
+    void Start() { ActualizarHud(); }
+
+    void ActualizarHud()
+    {
+        if (hudPuntos != null) hudPuntos.text = "PUNTOS " + puntos;
+        if (hudRecord != null) hudRecord.text = "RÉCORD " + Mathf.Max(Estadisticas.Record, puntos);
+    }
+
+    void MostrarFin(TMP_Text txtPuntos, TMP_Text txtRecord)
+    {
+        if (txtPuntos != null) txtPuntos.text = "PUNTOS: " + puntos;
+        if (txtRecord != null) txtRecord.text = "RÉCORD: " + Estadisticas.Record;
+    }
+
+    public void Jugar()          { puntos = 0; Time.timeScale = 1f; SceneManager.LoadScene("Nivel1"); }
+    public void Reiniciar()      { puntos = 0; Time.timeScale = 1f; SceneManager.LoadScene(SceneManager.GetActiveScene().name); }
     public void SiguienteNivel() { Time.timeScale = 1f; SceneManager.LoadScene("Nivel2"); }
-    public void VolverAlMenu()   { Time.timeScale = 1f; SceneManager.LoadScene("Menu"); }
-    public void Salir()          { Application.Quit(); }   // en el editor no hace nada
+    public void VolverAlMenu()   { puntos = 0; Time.timeScale = 1f; SceneManager.LoadScene("Menu"); }
+    public void Salir()          { Application.Quit(); }
+
+    public void SumarPuntos(int cantidad) { puntos += cantidad; ActualizarHud(); }
 
     public void GameOver()
     {
         if (juegoTerminado) return;
         juegoTerminado = true;
+        Estadisticas.Guardar(puntos);
+        MostrarFin(gameOverPuntos, gameOverRecord);
         panelGameOver.SetActive(true);
         Time.timeScale = 0f;
     }
@@ -36,18 +67,20 @@ public class GameController : MonoBehaviour
     {
         if (juegoTerminado) return;
         juegoTerminado = true;
+        bool nuevoRecord = false;
+        if (SceneManager.GetActiveScene().name == "Nivel2") nuevoRecord = Estadisticas.Guardar(puntos);
+        MostrarFin(victoriaPuntos, victoriaRecord);
+        if (textoNuevoRecord != null) textoNuevoRecord.SetActive(nuevoRecord);
         panelVictoria.SetActive(true);
         Time.timeScale = 0f;
     }
-
-    
 
     void Update()
     {
         if (juegoTerminado) return;
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            if (panelOpciones.activeSelf) panelOpciones.SetActive(false);   // cierra Opciones y deja la pausa
+            if (panelOpciones.activeSelf) panelOpciones.SetActive(false);
             else AlternarPausa();
         }
     }

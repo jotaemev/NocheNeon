@@ -89,7 +89,8 @@ public class Boss : MonoBehaviour
     void Morir()
     {
         CancelInvoke();
+        GameController.instance.SumarPuntos(1000);
         GameController.instance.Victoria();
         Destroy(gameObject);
     }
-}
+}
