@@ -10,6 +10,7 @@ public class GameController : MonoBehaviour
     public GameObject panelVictoria;
     public GameObject panelPausa;
     bool pausado;
+    public GameObject panelOpciones;
 
     void Awake()
     {
@@ -39,10 +40,16 @@ public class GameController : MonoBehaviour
         Time.timeScale = 0f;
     }
 
+    
+
     void Update()
     {
         if (juegoTerminado) return;
-        if (Input.GetKeyDown(KeyCode.Escape)) AlternarPausa();
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (panelOpciones.activeSelf) panelOpciones.SetActive(false);   // cierra Opciones y deja la pausa
+            else AlternarPausa();
+        }
     }
 
     public void AlternarPausa()
