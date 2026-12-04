@@ -1,23 +1,39 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameController : MonoBehaviour
 {
     public static GameController instance;
     public bool juegoTerminado;
 
-    void Awake() { instance = this; }
+    public GameObject panelGameOver;
+    public GameObject panelVictoria;
+
+    void Awake()
+    {
+        instance = this;
+        Time.timeScale = 1f;   // por si se llega aquí desde una pausa o un fin de juego
+    }
+
+    public void Jugar()          { Time.timeScale = 1f; SceneManager.LoadScene("Nivel1"); }
+    public void Reiniciar()      { Time.timeScale = 1f; SceneManager.LoadScene(SceneManager.GetActiveScene().name); }
+    public void SiguienteNivel() { Time.timeScale = 1f; SceneManager.LoadScene("Nivel2"); }
+    public void VolverAlMenu()   { Time.timeScale = 1f; SceneManager.LoadScene("Menu"); }
+    public void Salir()          { Application.Quit(); }   // en el editor no hace nada
 
     public void GameOver()
     {
         if (juegoTerminado) return;
         juegoTerminado = true;
-        Debug.Log("Game Over");   // en la sesión 3 aquí se activará el panel
+        panelGameOver.SetActive(true);
+        Time.timeScale = 0f;
     }
 
     public void Victoria()
     {
         if (juegoTerminado) return;
         juegoTerminado = true;
-        Debug.Log("Victoria");   // en el apartado 11 se activará el panel
+        panelVictoria.SetActive(true);
+        Time.timeScale = 0f;
     }
 }
