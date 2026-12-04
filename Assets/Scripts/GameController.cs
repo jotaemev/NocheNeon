@@ -8,6 +8,8 @@ public class GameController : MonoBehaviour
 
     public GameObject panelGameOver;
     public GameObject panelVictoria;
+    public GameObject panelPausa;
+    bool pausado;
 
     void Awake()
     {
@@ -35,5 +37,18 @@ public class GameController : MonoBehaviour
         juegoTerminado = true;
         panelVictoria.SetActive(true);
         Time.timeScale = 0f;
+    }
+
+    void Update()
+    {
+        if (juegoTerminado) return;
+        if (Input.GetKeyDown(KeyCode.Escape)) AlternarPausa();
+    }
+
+    public void AlternarPausa()
+    {
+        pausado = !pausado;
+        panelPausa.SetActive(pausado);
+        Time.timeScale = pausado ? 0f : 1f;
     }
 }

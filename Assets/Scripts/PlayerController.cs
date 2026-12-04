@@ -12,6 +12,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f) return;
         movimientoH = Input.GetAxis("Horizontal");
         tocoSuelo = Physics.Raycast(transform.position, Vector3.down, 0.6f);
         if (Input.GetKeyDown(KeyCode.Space) && tocoSuelo)
