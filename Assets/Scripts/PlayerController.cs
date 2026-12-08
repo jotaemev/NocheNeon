@@ -23,7 +23,10 @@ public class PlayerController : MonoBehaviour
         bool saltar = Input.GetKeyDown(KeyCode.Space) || saltoPedido;
         saltoPedido = false;
         if (saltar && tocoSuelo)
+        {
             rb.linearVelocity = new Vector3(rb.linearVelocity.x, fuerzaSalto, 0);
+            AudioManager.Sfx("sfx_salto");
+        }
     }
 
     void FixedUpdate()

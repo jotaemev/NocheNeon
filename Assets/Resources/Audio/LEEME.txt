@@ -1,0 +1,21 @@
+SONIDOS DE NOCHE NEON
+Pon aqui los archivos de audio (.wav, .mp3 u .ogg) con EXACTAMENTE estos nombres
+(sin tildes ni espacios, la extension da igual). No hay que configurar nada mas.
+
+MUSICA (se repite en bucle)
+  musica_menu           musica de la pantalla Menu
+  musica_juego          musica de Nivel1 y Nivel2
+
+EFECTOS
+  sfx_disparo           el jugador dispara
+  sfx_sinmunicion       disparar con 0 de municion
+  sfx_salto             el jugador salta
+  sfx_danio             el jugador recibe dano
+  sfx_enemigo_disparo   un enemigo dispara
+  sfx_enemigo_muerte    un enemigo muere
+  sfx_recarga           recoger una bateria o un cargador
+  sfx_clic              pulsar un boton de los menus
+  sfx_victoria          pantalla de Victoria
+  sfx_gameover          pantalla de Game Over
+
+El volumen lo controlan los sliders de Opciones (Musica y Efectos).

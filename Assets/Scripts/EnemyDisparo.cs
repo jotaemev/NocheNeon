@@ -24,5 +24,6 @@ public class EnemyDisparo : MonoBehaviour
         dir.Normalize();
         GameObject bala = Instantiate(prefabBala, transform.position + dir * 0.8f, Quaternion.identity);
         bala.GetComponent<Rigidbody>().linearVelocity = dir * velocidadBala;
+        AudioManager.Sfx("sfx_enemigo_disparo");
     }
 }

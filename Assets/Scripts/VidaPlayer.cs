@@ -23,6 +23,7 @@ public class VidaPlayer : MonoBehaviour
     {
         if (GameController.instance.juegoTerminado) return;
         vida = Mathf.Max(vida - cantidad, 0);
+        if (vida > 0) AudioManager.Sfx("sfx_danio");
         ActualizarBarra();
         if (vida > 0 && vida < vidaMaxima * 0.25f && !avisoPocaVida)
         {

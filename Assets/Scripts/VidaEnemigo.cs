@@ -13,6 +13,7 @@ public class VidaEnemigo : MonoBehaviour
             if (vida <= 0)
             {
                 GameController.instance.SumarPuntos(100);
+                AudioManager.Sfx("sfx_enemigo_muerte");
                 Destroy(gameObject);
             }
         }

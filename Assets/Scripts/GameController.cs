@@ -58,6 +58,7 @@ public class GameController : MonoBehaviour
     {
         if (juegoTerminado) return;
         juegoTerminado = true;
+        AudioManager.Sfx("sfx_gameover");
         Estadisticas.Guardar(puntos);
         MostrarFin(gameOverPuntos, gameOverRecord);
         panelGameOver.SetActive(true);
@@ -68,6 +69,7 @@ public class GameController : MonoBehaviour
     {
         if (juegoTerminado) return;
         juegoTerminado = true;
+        AudioManager.Sfx("sfx_victoria");
         bool nuevoRecord = false;
         if (SceneManager.GetActiveScene().name == "Nivel2") nuevoRecord = Estadisticas.Guardar(puntos);
         MostrarFin(victoriaPuntos, victoriaRecord);

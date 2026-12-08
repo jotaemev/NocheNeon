@@ -16,8 +16,8 @@ public class OpcionesController : MonoBehaviour
         pantallaCompleta.SetIsOnWithoutNotify(PlayerPrefs.GetInt("pantallaCompleta", Application.isMobilePlatform ? 0 : 1) == 1);
     }
 
-    public void CambiarMusica(float v)          { PlayerPrefs.SetFloat("volMusica", v); }
-    public void CambiarEfectos(float v)         { PlayerPrefs.SetFloat("volEfectos", v); }
+    public void CambiarMusica(float v)          { PlayerPrefs.SetFloat("volMusica", v); AudioManager.ActualizarVolumenes(); }
+    public void CambiarEfectos(float v)         { PlayerPrefs.SetFloat("volEfectos", v); AudioManager.ActualizarVolumenes(); }
     public void CambiarTactiles(bool v)         { PlayerPrefs.SetInt("tactiles", v ? 1 : 0); alCambiarTactiles?.Invoke(v); }
     public void CambiarPantallaCompleta(bool v) { PlayerPrefs.SetInt("pantallaCompleta", v ? 1 : 0); Screen.fullScreen = v; }
 
