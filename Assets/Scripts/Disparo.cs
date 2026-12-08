@@ -24,7 +24,7 @@ public class Disparo : MonoBehaviour
 
     public void Disparar()
     {
-        if (municion <= 0) return;
+        if (municion <= 0) { Mensajes.Aviso("Sin munición: ¡busca un cargador!"); return; }
         Vector3 pos = transform.position + new Vector3(direccion * 0.8f, 0, 0);
         GameObject bala = Instantiate(prefabBala, pos, Quaternion.identity);
         bala.GetComponent<Rigidbody>().linearVelocity = new Vector3(direccion * velocidadBala, 0, 0);

@@ -13,6 +13,7 @@ public class GameController : MonoBehaviour
     public GameObject panelPausa;
     bool pausado;
     public GameObject panelOpciones;
+    public GameObject panelConfirmar;   // "¿Volver al menú? Perderás la partida"
 
     [Header("HUD (arriba a la derecha)")]
     public TMP_Text hudPuntos;
@@ -80,10 +81,14 @@ public class GameController : MonoBehaviour
         if (juegoTerminado) return;
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            if (panelOpciones.activeSelf) panelOpciones.SetActive(false);
+            if (panelConfirmar != null && panelConfirmar.activeSelf) CancelarVolverAlMenu();   // cierra la confirmación y vuelve a la pausa
+            else if (panelOpciones.activeSelf) panelOpciones.SetActive(false);
             else AlternarPausa();
         }
     }
+
+    public void PedirVolverAlMenu()     { panelPausa.SetActive(false); panelConfirmar.SetActive(true); }
+    public void CancelarVolverAlMenu()  { panelConfirmar.SetActive(false); panelPausa.SetActive(true); }
 
     public void AlternarPausa()
     {

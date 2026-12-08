@@ -33,6 +33,7 @@ public class Boss : MonoBehaviour
     {
         if (activo) return;
         activo = true;
+        Mensajes.Reto("¡EL OJO te vigila!");
         if (barraBoss != null) barraBoss.gameObject.SetActive(true);
         if (luzBoss != null) luzBoss.gameObject.SetActive(true);
         InvokeRepeating(nameof(Disparar), 1f, cadencia);
