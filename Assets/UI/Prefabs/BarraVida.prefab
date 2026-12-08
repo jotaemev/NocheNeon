@@ -196,6 +196,7 @@ GameObject:
   m_Component:
   - component: {fileID: 663729138692687780}
   - component: {fileID: 2598448819692089018}
+  - component: {fileID: 8803316953769217175}
   m_Layer: 5
   m_Name: BarraVida
   m_TagString: Untagged
@@ -275,3 +276,19 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8803316953769217175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6254398092736574889}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d5fd4d1d867b4641a32f2031144f0f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BarraVida
+  colorNormal: {r: 0, g: 0.8980392, b: 1, a: 1}
+  colorBajo: {r: 1, g: 0.23137255, b: 0.30588236, a: 1}
+  umbralBajo: 0.25
+  texto: {fileID: 0}
