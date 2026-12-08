@@ -47,7 +47,7 @@ public class GameController : MonoBehaviour
     }
 
     public void Jugar()          { puntos = 0; Time.timeScale = 1f; SceneManager.LoadScene("Nivel1"); }
-    public void Reiniciar()      { puntos = 0; Time.timeScale = 1f; SceneManager.LoadScene(SceneManager.GetActiveScene().name); }
+    public void Reiniciar()      { puntos = 0; Time.timeScale = 1f; SceneManager.LoadScene("Nivel1"); }   // Game Over: vuelve al nivel 1 (tarea 006)
     public void SiguienteNivel() { Time.timeScale = 1f; SceneManager.LoadScene("Nivel2"); }
     public void VolverAlMenu()   { puntos = 0; Time.timeScale = 1f; SceneManager.LoadScene("Menu"); }
     public void Salir()          { Application.Quit(); }
