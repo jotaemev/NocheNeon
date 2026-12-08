@@ -15,7 +15,7 @@ public class Disparo : MonoBehaviour
     void Update()
     {
         if (Time.timeScale == 0f) return;
-        float h = Input.GetAxisRaw("Horizontal");
+        float h = Input.GetAxisRaw("Horizontal") + PlayerController.tactilH;
         if (h > 0) direccion = 1f;
         else if (h < 0) direccion = -1f;
 
