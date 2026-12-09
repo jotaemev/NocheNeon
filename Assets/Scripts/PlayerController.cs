@@ -6,6 +6,12 @@ public class PlayerController : MonoBehaviour
 
     public float velocidad = 6f;
     public float fuerzaSalto = 7f;
+
+    [Header("Límites del nivel")]
+    public float limiteIzquierdo = -19f;   // el suelo va de -20 a 20
+    public float limiteDerecho = 19f;
+    public float alturaCaida = -6f;        // por debajo de esta altura: Game Over
+
     private Rigidbody rb;
     private float movimientoH;
     private bool tocoSuelo;
@@ -27,10 +33,26 @@ public class PlayerController : MonoBehaviour
             rb.linearVelocity = new Vector3(rb.linearVelocity.x, fuerzaSalto, 0);
             AudioManager.Sfx("sfx_salto");
         }
+
+        // caída al vacío: Game Over
+        if (transform.position.y < alturaCaida && !GameController.instance.juegoTerminado)
+        {
+            GameController.instance.GameOver();
+            gameObject.SetActive(false);
+        }
     }
 
     void FixedUpdate()
     {
         rb.linearVelocity = new Vector3(movimientoH * velocidad, rb.linearVelocity.y, 0);
+
+        // límites laterales: el jugador no puede salir del nivel
+        Vector3 p = rb.position;
+        if (p.x < limiteIzquierdo || p.x > limiteDerecho)
+        {
+            p.x = Mathf.Clamp(p.x, limiteIzquierdo, limiteDerecho);
+            rb.position = p;
+            rb.linearVelocity = new Vector3(0f, rb.linearVelocity.y, 0);
+        }
     }
 }
