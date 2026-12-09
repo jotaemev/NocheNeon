@@ -17,7 +17,12 @@ public class PlayerController : MonoBehaviour
     private bool tocoSuelo;
     private bool saltoPedido;
 
-    void Start() { rb = GetComponent<Rigidbody>(); tactilH = 0f; }
+    void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+        rb.interpolation = RigidbodyInterpolation.Interpolate;   // movimiento suave entre pasos de física
+        tactilH = 0f;
+    }
 
     public void Saltar() { saltoPedido = true; }   // botón táctil ▲
 

@@ -30,6 +30,7 @@ public class GameController : MonoBehaviour
     {
         instance = this;
         Time.timeScale = 1f;
+        Application.targetFrameRate = 60;   // Android limita a 30 FPS por defecto
     }
 
     void Start() { ActualizarHud(); }
