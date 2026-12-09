@@ -3,7 +3,8 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // Componente reutilizable de barra de vida. Va en el Slider de la barra (prefab BarraVida).
-// Cambia de color a rojo cuando queda poca vida y, si se asigna, escribe "vida / maximo" en un texto.
+// Cambia de color a rojo cuando queda poca vida (y pulsa mientras dure), hace un destello blanco
+// cada vez que el valor baja y, si se asigna, escribe "vida / maximo" en un texto.
 [RequireComponent(typeof(Slider))]
 public class BarraVida : MonoBehaviour
 {
@@ -12,8 +13,15 @@ public class BarraVida : MonoBehaviour
     [Range(0f, 1f)] public float umbralBajo = 0.25f;
     public TMP_Text texto;   // opcional
 
+    [Header("Feedback de daño")]
+    public Color colorDestello = Color.white;
+    public float duracionDestello = 0.3f;
+    public float velocidadPulso = 6f;     // velocidad del pulso cuando queda poca vida
+
     private Slider slider;
     private Image relleno;
+    private float ultimoValor;
+    private float tiempoDestello;
 
     void Awake()
     {
@@ -21,7 +29,13 @@ public class BarraVida : MonoBehaviour
         if (slider.fillRect != null) relleno = slider.fillRect.GetComponent<Image>();
     }
 
-    void OnEnable() { Refrescar(); }
+    void OnEnable()
+    {
+        if (slider == null) slider = GetComponent<Slider>();
+        ultimoValor = slider.value;
+        tiempoDestello = 0f;
+        Refrescar();
+    }
 
     void Update() { Refrescar(); }
 
@@ -30,7 +44,21 @@ public class BarraVida : MonoBehaviour
     void Refrescar()
     {
         if (slider == null) return;
-        if (relleno != null) relleno.color = Fraccion <= umbralBajo ? colorBajo : colorNormal;
+        // destello al perder vida (usa tiempo real: también se ve con el juego en pausa)
+        if (slider.value < ultimoValor) tiempoDestello = duracionDestello;
+        ultimoValor = slider.value;
+        if (tiempoDestello > 0f) tiempoDestello -= Time.unscaledDeltaTime;
+
+        if (relleno != null)
+        {
+            bool bajo = Fraccion <= umbralBajo;
+            Color c = bajo ? colorBajo : colorNormal;
+            if (bajo && slider.value > 0f)   // pulso lento mientras queda poca vida
+                c = Color.Lerp(colorBajo, colorDestello, 0.35f * (0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * velocidadPulso)));
+            if (tiempoDestello > 0f)
+                c = Color.Lerp(c, colorDestello, Mathf.Clamp01(tiempoDestello / duracionDestello));
+            relleno.color = c;
+        }
         if (texto != null) texto.text = Mathf.CeilToInt(slider.value) + " / " + Mathf.CeilToInt(slider.maxValue);
     }
 }
