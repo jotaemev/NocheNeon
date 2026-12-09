@@ -12,6 +12,7 @@ public class GameController : MonoBehaviour
     public GameObject panelVictoria;
     public GameObject panelPausa;
     bool pausado;
+    float tFin;   // momento en que acabó la partida (para no reiniciar sin querer)
     public GameObject panelOpciones;
     public GameObject panelConfirmar;   // "¿Volver al menú? Perderás la partida"
 
@@ -59,6 +60,7 @@ public class GameController : MonoBehaviour
     {
         if (juegoTerminado) return;
         juegoTerminado = true;
+        tFin = Time.unscaledTime;
         AudioManager.Sfx("sfx_gameover");
         Estadisticas.Guardar(puntos);
         MostrarFin(gameOverPuntos, gameOverRecord);
@@ -70,6 +72,7 @@ public class GameController : MonoBehaviour
     {
         if (juegoTerminado) return;
         juegoTerminado = true;
+        tFin = Time.unscaledTime;
         AudioManager.Sfx("sfx_victoria");
         bool nuevoRecord = false;
         if (SceneManager.GetActiveScene().name == "Nivel2") nuevoRecord = Estadisticas.Guardar(puntos);
@@ -81,8 +84,24 @@ public class GameController : MonoBehaviour
 
     void Update()
     {
-        if (juegoTerminado) return;
-        if (Input.GetKeyDown(KeyCode.Escape))
+        bool intro = Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter);
+
+        if (juegoTerminado)
+        {
+            // teclado: Enter reinicia en el Game Over y sigue en la victoria (con una pequeña espera)
+            if (intro && Time.unscaledTime - tFin > 0.5f)
+            {
+                if (panelGameOver.activeSelf) Reiniciar();
+                else if (panelVictoria.activeSelf)
+                {
+                    if (SceneManager.GetActiveScene().name == "Nivel1") SiguienteNivel(); else VolverAlMenu();
+                }
+            }
+            return;
+        }
+
+        bool hayOtroPanel = (panelConfirmar != null && panelConfirmar.activeSelf) || panelOpciones.activeSelf;
+        if (Input.GetKeyDown(KeyCode.Escape) || (intro && pausado && !hayOtroPanel))   // Enter también sale de la pausa
         {
             if (panelConfirmar != null && panelConfirmar.activeSelf) CancelarVolverAlMenu();   // cierra la confirmación y vuelve a la pausa
             else if (panelOpciones.activeSelf) panelOpciones.SetActive(false);
